@@ -1,1 +1,177 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f8f5">
+<title>AgriIoT – Magaságyások</title>
+<style>
+:root{--bg:#f9f8f5;--card:#fff;--ink:#24372b;--muted:#708074;--green:#3e7655;--pale:#e6f0e7;--line:#e6e9e1;--amber:#9b6b2f;--amber-bg:#fff1d9;--shadow:0 12px 35px #29432b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.5}button{font:inherit}main{max-width:1180px;margin:auto;padding:38px 24px 80px}header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:36px}.eyebrow{color:var(--green);font-size:.82rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.12;margin:8px 0 8px;letter-spacing:-.055em}p{margin:0;color:var(--muted)}.status{background:var(--pale);color:var(--green);padding:10px 16px;border-radius:99px;font-size:.9rem;font-weight:750;white-space:nowrap}.status::before{content:"";display:inline-block;width:9px;height:9px;background:#65a477;border-radius:50%;margin-right:9px}.section{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 18px}h2{font-size:1.25rem;letter-spacing:-.025em;margin:0}.section small{color:var(--muted)}.beds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.bed{border:1px solid var(--line);background:#fff;border-radius:18px;padding:18px 16px;text-align:left;color:var(--ink);cursor:pointer;transition:.2s}.bed:hover{transform:translateY(-2px);border-color:#a8c7ae}.bed.active{background:var(--pale);border-color:#9dc4a7}.bed strong{display:block;font-size:1.08rem}.bed span{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}.bed .tag{color:var(--green);font-weight:750}.bed .offline{color:#9a968d}.summary{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin-top:22px;box-shadow:var(--shadow)}.summary h2{font-size:1.45rem}.condition-wrap{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;max-width:650px}.condition-wrap .reason{margin:0!important;max-width:420px;font-size:.88rem;color:#52685a!important}.knowledge{margin-top:18px}.knowledge-intro{margin-bottom:20px}.knowledge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.knowledge-item{background:#f6f9f4;border:1px solid #e3eadd;border-radius:16px;padding:18px}.knowledge-item h3{margin:0 0 12px;font-size:1.02rem}.ranges{list-style:none;padding:0;margin:0}.ranges li{padding:10px 0;border-top:1px solid #e1e9df;font-size:.88rem;color:#52685a}.ranges strong{display:block;color:var(--ink)}.knowledge-explain{font-size:.86rem;margin-bottom:14px;color:#52685a}.knowledge-item .caveat{font-size:.79rem;margin-top:12px}.summary{flex-wrap:wrap}.reason{margin-top:10px!important;color:#52685a!important;max-width:720px;line-height:1.5}.reason strong{color:var(--ink)}.summary p{font-size:.9rem;margin-top:4px}.chip{font-size:.85rem;background:var(--amber-bg);color:var(--amber);font-weight:750;padding:9px 13px;border-radius:99px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}.metric{min-height:245px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.metric-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.metric-label{font-size:1rem;font-weight:700}.icon{display:grid;place-items:center;background:var(--pale);color:var(--green);width:43px;height:43px;border-radius:14px;font-size:1.3rem}.value{font-size:clamp(2.2rem,4vw,3.5rem);font-weight:780;line-height:1.1;letter-spacing:-.06em;margin:26px 0 12px}.value small{font-size:1.05rem;letter-spacing:0;color:var(--muted);font-weight:550}.note{font-size:.88rem}.progress{height:10px;background:#e9eee7;border-radius:99px;overflow:hidden;margin-top:18px}.progress>div{height:100%;background:#84b695;border-radius:99px;width:38%;transition:width .3s}.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.panel h2{margin-bottom:12px}.chart{height:170px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f0f6ee,#fafcf9);border:1px dashed #d4e3d5;border-radius:14px;color:var(--muted);font-size:.9rem;text-align:center;padding:20px}.alert{display:flex;gap:12px;align-items:flex-start;background:var(--amber-bg);border-radius:14px;padding:16px;color:#795523;font-size:.9rem}.alert strong{display:block;color:#78501e}.footer{margin-top:26px;font-size:.82rem;color:var(--muted)}@media(max-width:800px){.knowledge-grid{grid-template-columns:1fr}.condition-wrap{justify-content:flex-start;max-width:none}.beds{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.metric:last-child{grid-column:1/-1}}@media(max-width:520px){main{padding:26px 16px 60px}header{align-items:flex-start;flex-direction:column}.beds{gap:10px}.bed{padding:14px}.metrics{grid-template-columns:1fr}.metric:last-child{grid-column:auto}.metric{min-height:205px}.summary{padding:18px;align-items:flex-start;flex-direction:column}.section{align-items:flex-start;flex-direction:column;gap:2px}}
+.history{margin-top:16px}.history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.history-grid h3{font-size:.95rem;margin:16px 0 8px}.plot{min-height:150px;background:#f6f9f4;border-radius:14px;display:grid;place-items:center;color:var(--muted);font-size:.85rem}.plot svg{width:100%;height:auto;display:block}.status.warn,.chip.warn{background:var(--amber-bg);color:var(--amber)}.status.warn::before{background:var(--amber)}.chip.ok{background:var(--pale);color:var(--green)}.metric{min-height:190px}@media(max-width:800px){.history-grid{grid-template-columns:1fr}}
+.metric-state{font-size:clamp(1.45rem,2.5vw,2rem);font-weight:780;line-height:1.2;margin:22px 0 10px;color:var(--muted)}.metric-state.dry{color:#9b6b2f}.metric-state.verydry{color:#ad4040}.metric-state.moderate{color:var(--green)}.metric-state.wet{color:#356b91}.raw-value{font-size:.85rem;color:var(--muted);margin-top:16px}.metric .note{min-height:2.6em}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">AgriIoT · Iskolakert</div><h1>Magaságyás-monitor</h1><p>Egyszerű áttekintés a kertünk állapotáról.</p></div><div class="status" id="connection">Adatok betöltése…</div></header>
+<section><div class="section"><h2>Magaságyások</h2><small>Válassz egy ágyást a részletekhez</small></div><div class="beds" id="beds"></div></section>
+<div class="summary"><div><h2 id="selectedName">1. magaságyás</h2><p id="updated">Utolsó mérés: —</p></div><div class="condition-wrap"><span class="chip" id="condition">Nincs adat</span><p class="reason" id="conditionReason" aria-live="polite">Mérések betöltése…</p></div></div>
+<section class="metrics" aria-label="Mérési adatok">
+<article class="metric"><div class="metric-top"><span class="metric-label">Talajnedvesség</span><span class="icon" aria-hidden="true">◉</span></div><div class="metric-state" id="moistureState">Nincs adat</div><p class="note" id="moistureNote">—</p><div class="raw-value"><span id="moisture">—</span> ADC</div></article>
+<article class="metric"><div class="metric-top"><span class="metric-label">Megvilágítás</span><span class="icon" aria-hidden="true">☼</span></div><div class="metric-state" id="lightState">Nincs adat</div><p class="note" id="lightNote">—</p><div class="raw-value"><span id="light">—</span> lx</div></article>
+<article class="metric"><div class="metric-top"><span class="metric-label">Talajhőmérséklet</span><span class="icon" aria-hidden="true">°</span></div><div class="metric-state" id="temperatureState">Nincs adat</div><p class="note" id="temperatureNote">—</p><div class="raw-value"><span id="temperature">—</span> °C</div></article>
+</section>
+<section class="panel history"><h2>Mérési előzmények</h2><p id="historyStatus" class="note">Betöltés…</p><div class="history-grid"><div><h3>Talajnedvesség (ADC)</h3><div class="plot" id="soilChart"></div></div><div><h3>Megvilágítás (lx)</h3><div class="plot" id="luxChart"></div></div><div><h3>Talajhőmérséklet (°C)</h3><div class="plot" id="tempChart"></div></div></div></section>
+<section class="panel knowledge" aria-labelledby="knowledgeTitle">
+<h2 id="knowledgeTitle">AgriIoT Tudástár</h2>
+<p class="knowledge-intro">Mit jelentenek a kertünkben mért értékek? Az állapotjelzések tájékoztató jellegűek, a növények igényei eltérhetnek.</p>
+<div class="knowledge-grid">
+<article class="knowledge-item"><h3>Talajnedvesség (ADC)</h3><p class="knowledge-explain">A talaj vízellátottságának változását követhetjük az érzékelő segítségével.</p><ul class="ranges"><li><strong>Csökkenő ADC-érték</strong>A talaj nedvesedésére utalhat.</li><li><strong>Növekvő ADC-érték</strong>A talaj száradására utalhat.</li><li><strong>Változatlan érték</strong>A mért nedvesség közel állandó.</li></ul><p class="caveat">A nedvességi állapot becslés; öntözés előtt ellenőrizd a talajt.</p></article>
+<article class="knowledge-item"><h3>Megvilágítás (lux)</h3><p class="knowledge-explain">A lux (lx) a felületre érkező, emberi látás szerint súlyozott fény megvilágításának mértékegysége. A fényérzékelő segít összehasonlítani, mikor és melyik ágyást éri több fény.</p><ul class="ranges">
+<li><strong>0–1 000 lx · Kevés fény</strong>Árnyékos, gyenge megvilágítás.</li>
+<li><strong>1 000–10 000 lx · Mérsékelt fény</strong>Például borult kültéri körülmények.</li>
+<li><strong>10 000 lx felett · Erős fény</strong>Világos kültéri környezet; napsütésben sokkal magasabb is lehet.</li>
+</ul><p class="caveat">A megfelelő megvilágítás a növény fajtájától és a fény időtartamától is függ.</p></article>
+<article class="knowledge-item"><h3>Talajhőmérséklet (°C)</h3><p class="knowledge-explain">A Celsius-fok (°C) a hőmérséklet mértékegysége. A talaj hőmérséklete hatással van a magok csírázására, a gyökerek működésére és a talaj kiszáradásának ütemére.</p><ul class="ranges">
+<li><strong>10 °C alatt · Hűvös talaj</strong>Sok melegigényes növény fejlődése lassulhat.</li>
+<li><strong>10–25 °C · Mérsékelt hőmérséklet</strong>Sok kerti növény számára kedvező lehet, fajtól függően.</li>
+<li><strong>25 °C felett · Meleg talaj</strong>Érdemes figyelni a növény igényeit és a kiszáradást.</li>
+</ul><p class="caveat">Nincs minden növényre egységes ideális hőmérséklet. A mérés a talaj hőmérsékletét mutatja, nem a levegőét.</p></article>
+</div></section>
+<p class="footer">AgriIoT · Iskolakert</p>
+</main>
+<script>
+const agyasok = [
+  {nev:'1. magaságyás', aktiv:false},
+  {nev:'2. magaságyás', aktiv:false},
+  {nev:'3. magaságyás', aktiv:false},
+  {nev:'4. magaságyás', aktiv:false}
+];
+const $ = id => document.getElementById(id);
+let kivalasztott = 0;
+let utolsoHiba = false;
+let history = [], historyError = false, historyLoaded = false, busy = false;
+function friss(a){return a.aktiv && !utolsoHiba && Math.abs(Date.now()-Date.parse(a.timestamp)) <= MAX_KOR;}
+function plot(id,key,color,rows,start,end){
+ const el=$(id);
+ const values=rows.filter(m=>Number.isFinite(m[key]));
+ if(kivalasztott!==0 || !values.length){el.textContent=kivalasztott!==0?'Nincs mérési adat':historyError?'Az előzmények nem elérhetők':historyLoaded?'Nincs mérési adat':'Betöltés…';return;}
+ let lo=Math.min(...values.map(m=>m[key])),hi=Math.max(...values.map(m=>m[key]));
+ if(lo===hi){lo-=1;hi+=1;}
+ const x=time=>start===end?178:48+(time-start)/(end-start)*260, y=m=>115-(m[key]-lo)/(hi-lo)*95;
+ let path='',prev=null, dots='';
+ for(const m of rows){
+  if(!Number.isFinite(m[key])){prev=null;continue;}
+  const xx=x(m.time).toFixed(2), yy=y(m).toFixed(2);
+  path+=(prev!==null && m.time-prev<=90000?' L':' M')+xx+' '+yy;
+  dots+=`<circle cx="${xx}" cy="${yy}" r="${values.length===1?3:1.5}" fill="${color}"/>`;
+  prev=m.time;
+ }
+ let grid='';for(let i=0;i<3;i++){const yy=20+i*47.5;grid+=`<line x1="48" x2="308" y1="${yy}" y2="${yy}" stroke="#dce6da"/><text x="44" y="${yy+4}" text-anchor="end">${(hi-(hi-lo)*i/2).toLocaleString('hu-HU',{maximumFractionDigits:1})}</text>`;}
+ const ticks=start===end?[start]:[start,start+Math.floor((end-start)/2),end];
+ for(const [i,time] of ticks.entries()){
+  const date=new Date(time);
+  const anchor=ticks.length===1?'middle':['start','middle','end'][i];
+  const day=date.toLocaleDateString('hu-HU',{month:'2-digit',day:'2-digit'});
+  const clock=date.toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  grid+=`<text x="${x(time)}" y="130" text-anchor="${anchor}">${day}<tspan x="${x(time)}" dy="11">${clock}</tspan></text>`;
+ }
+ el.innerHTML=`<svg viewBox="0 0 320 145" role="img" aria-label="Mérési előzmények" font-size="10" fill="#52685a">${grid}<path d="${path}" fill="none" stroke="${color}" stroke-width="2"/>${dots}</svg>`;
+}
+function renderHistory(){
+ const rows=kivalasztott===0?history:[];
+ const start=rows[0]?.time, end=rows[rows.length-1]?.time;
+ let label=kivalasztott!==0 || historyLoaded?'Nincs mérési adat':'Betöltés…';
+ if(rows.length){
+  label=start===end?datumSzoveg(start):datumSzoveg(start)+' – '+datumSzoveg(end);
+ }
+ if(kivalasztott===0 && historyError){
+  label='Az előzmények frissítése sikertelen.'+(rows.length?' '+label:'');
+ }
+ $('historyStatus').textContent=label;
+ plot('soilChart','soil_adc','#568b68',rows,start,end);
+ plot('luxChart','lux','#b6954f',rows,start,end);
+ plot('tempChart','temperature','#6489a8',rows,start,end);
+}
+
+const MAX_KOR = 3 * 60 * 1000;
+function datumSzoveg(iso) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? 'ismeretlen' : d.toLocaleString('hu-HU');
+}
+function megjelenit(index) {
+  kivalasztott = index;
+  const a = agyasok[index];
+  $('beds').innerHTML = agyasok.map((b,i) => `<button class="bed ${i===index?'active':''}" onclick="megjelenit(${i})" aria-pressed="${i===index}"><strong>${b.nev}</strong><span class="${b.aktiv?'tag':'offline'}">${b.aktiv?(friss(b)?'Élő mérések':'Korábbi mérés'):'Még nincs adat'}</span></button>`).join('');
+  $('selectedName').textContent = a.nev;
+  $('updated').textContent = a.aktiv ? 'Utolsó mérés: ' + datumSzoveg(a.timestamp) : 'Ehhez az ágyáshoz még nem érkezett mérés.';
+  $('moisture').textContent = a.aktiv ? String(a.nedvesseg) : '—';
+  $('light').textContent = a.aktiv ? a.feny.toLocaleString('hu-HU',{maximumFractionDigits:2}) : '—';
+ $('temperature').textContent = a.aktiv && Number.isFinite(a.homerseklet) ? a.homerseklet.toLocaleString('hu-HU',{maximumFractionDigits:2}) : '—';
+  const soil = a.nedvesseg, lux = a.feny, temp = a.homerseklet;
+  const state = (id, label, tone, note) => {
+    $(id+'State').textContent=label;
+    $(id+'State').className='metric-state '+tone;
+    $(id+'Note').textContent=note;
+  };
+  if (!a.aktiv || !Number.isFinite(soil)) state('moisture','Nincs adat','','Nincs talajnedvességi mérés.');
+  else if (soil>3200) state('moisture','Nagyon száraz','verydry','Ellenőrizd a talaj vízellátottságát.');
+  else if (soil>=3000) state('moisture','Inkább száraz','dry','Érdemes ellenőrizni a talaj vízellátottságát.');
+  else if (soil>=2800) state('moisture','Mérsékelten nedves','moderate','A talaj közepesen nedvesnek tűnik.');
+  else if (soil>=2600) state('moisture','Nedves','wet','A talaj nedvesnek tűnik.');
+  else state('moisture','Nagyon nedves','wet','Ellenőrizd, nem túl vizes-e a talaj.');
+  if (!a.aktiv || !Number.isFinite(lux)) state('light','Nincs adat','','Nincs megvilágítási mérés.');
+  else if (lux<1000) state('light','Kevés fény','dry','Gyenge megvilágítás.');
+  else if (lux<=10000) state('light','Mérsékelt fény','moderate','Közepes erősségű megvilágítás.');
+  else state('light','Erős fény','moderate','Világos környezet.');
+  if (!a.aktiv || !Number.isFinite(temp)) state('temperature','Nem elérhető','','Jelenleg nincs hőmérsékleti adat.');
+  else if (temp<10) state('temperature','Hűvös talaj','wet','A melegigényes növények fejlődése lassulhat.');
+  else if (temp<=25) state('temperature','Mérsékelt hőmérséklet','moderate','A megfelelő hőmérséklet növényenként eltér.');
+  else state('temperature','Meleg talaj','dry','Érdemes figyelni a talaj kiszáradását.');
+  if (!a.aktiv) {
+    $('condition').textContent = 'Nincs adat';
+    $('conditionReason').textContent = 'Ehhez a magaságyáshoz még nem érkezett mérés.';
+  } else {
+    const stale = !Number.isFinite(new Date(a.timestamp).getTime()) || Math.abs(Date.now() - new Date(a.timestamp).getTime()) > MAX_KOR;
+    $('condition').textContent = stale || utolsoHiba ? 'Ellenőrizendő kapcsolat' : 'Mérés érkezik';
+    $('conditionReason').textContent = stale ? 'A legutóbbi mérés látható; új adat nem érkezett.' : utolsoHiba ? 'Az új adatok lekérése sikertelen; a legutóbbi ismert értékek láthatók.' : 'Friss mérési adatok érkeztek.';
+  }
+  $('condition').classList.toggle('ok',friss(a));
+  renderHistory();
+}
+async function frissit() {
+ if(busy)return;busy=true;
+  try {
+    const valasz = await fetch('api/meres.json?nocache=' + Date.now(), {cache:'no-store'});
+    if (!valasz.ok) throw new Error('HTTP ' + valasz.status);
+    const m = await valasz.json();
+if (![m.lux, m.soil_adc].every(v => typeof v === 'number' && Number.isFinite(v)) || typeof m.timestamp !== 'string') throw new Error('Hibás mérési adat');
+    agyasok[0] = {nev:'1. magaságyás', aktiv:true, nedvesseg:m.soil_adc, feny:m.lux, homerseklet:m.temperature, timestamp:m.timestamp};
+    utolsoHiba = false;
+    $('connection').textContent = friss(agyasok[0]) ? 'Élő kapcsolat' : 'Nincs friss mérés';
+  } catch (hiba) {
+    utolsoHiba = true;
+    $('connection').textContent = 'Adatkapcsolat hiba';
+    console.warn('AgriIoT adatlekérés:', hiba);
+  }
+  try {
+    const r=await fetch('api/elozmenyek.json?nocache='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const data=await r.json();if(!Array.isArray(data))throw Error('Hibás előzmények');
+    history=data.filter(m=>m && typeof m.timestamp==='string')
+      .map(m=>({...m,time:Date.parse(m.timestamp)}))
+      .filter(m=>Number.isFinite(m.time))
+      .sort((a,b)=>a.time-b.time);
+    historyError=false;historyLoaded=true;
+  }catch(e){historyError=true;}
+  $('connection').classList.toggle('warn',!friss(agyasok[0]));
+  megjelenit(kivalasztott);busy=false;
+}
+megjelenit(0);
+frissit();
+setInterval(frissit, 30000);
+</script>
+</body>
+</html>
 
