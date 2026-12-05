@@ -10,7 +10,7 @@ const char* ssid = "";
 const char* password = "";
 
 // Szerver
-const char* serverURL = "https://pusztasa.eu/iot/api/fogad.php";
+const char* serverURL = "https://example.com/iot/api/fogad.php";
 const char* apiKey = "";
  
  // Szenzorok
